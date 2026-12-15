@@ -13,3 +13,6 @@ venv/
 .coverage
 htmlcov/
 *.db
+
+# 넌 왜 자꾸 생기니?
+*/tempCodeRunnerFile.py
