@@ -10,6 +10,12 @@ python -m venv .venv
 .venv/Scripts/activate
 .venv\Scripts\activate
 
+-win + git bash
+source .venv/Scripts/activate
+
+*활성화된(참고하는) 파이썬 확인
+which python
+
 -mac/linux
 source .venv/bin/activate
 
