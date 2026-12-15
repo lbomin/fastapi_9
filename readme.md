@@ -2,7 +2,7 @@ FastAPI
 
 실행
 
-1. 가상환경 만들기 (fastaip_9 폴더에서)
+1. 가상환경 만들기 (fastapi_9 폴더에서)
 python -m venv .venv
 
 2. 가상환경 실행(켜기)
