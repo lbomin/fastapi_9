@@ -1,0 +1,22 @@
+# todo 라우트 모음
+# APIRouter : 경로를 기능별 파일로 구분해서 등록하기 위한 객체
+
+from fastapi import APIRouter
+
+# db 대용으로 변수로 활용
+
+todo_router = APIRouter()
+
+todo_list = [
+    {"id":1, "item":"환경구축"},
+    {"id":2, "item":"todos api 생성"},
+]
+
+@todo_router.get("/todo")
+def retrieve_todos() -> dict:
+    return {"todos": todo_list}
+
+@todo_router.post("/todo")
+def add_todos(todo: dict) -> dict:
+    todo_list.append(todo)
+    return {"todos": todo_list}
