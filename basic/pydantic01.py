@@ -5,7 +5,7 @@
 
 from pydantic import BaseModel
 
-    # 1. 모델 정의 : BaseMode1 상속. 클래스 속성에 타입힌트 작성
+# 1. 모델 정의 : BaseMode1 상속. 클래스 속성에 타입힌트 작성
 class Todo(BaseModel):
     id: int
     item: str
