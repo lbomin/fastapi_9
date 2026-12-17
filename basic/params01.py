@@ -75,4 +75,3 @@ def get_category(category:Category) -> dict:
 def read_file(file_path: str) -> dict:
     return {"file_path": file_path}
 
-d
