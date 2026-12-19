@@ -1,23 +1,104 @@
+
 # todo 라우트 모음
 # APIRouter : 경로를 기능별 파일로 구분해서 등록하기 위한 객체
 
-from fastapi import APIRouter
-from model import Todo
-
-# db 대용으로 변수로 활용
+from fastapi import APIRouter, Path
+from model import Todo, TodoItem
+from typing import Annotated
 
 todo_router = APIRouter()
 
+# list dict
+# db 대용으로 변수로 활용
 todo_list = [
-    {"id":1, "item":"환경구축"},
-    {"id":2, "item":"todos api 생성"},
+    #{"id":1, "item":"환경구축"},
+    #{"id":2, "item":"todos api 생성"},
+    Todo(id=1, item="item1"),
+    Todo(id=2, item="item2")
 ]
 
+
+# 전체조회 : GET /todo 
+# return : todos 전체 목록
 @todo_router.get("/todo")
 def retrieve_todos() -> dict:
-    return {"todos": todo_list}
+    return {"todos": todo_list }
+
+
+# 단건조회 : GET /todo/1
+# 식별자기준으로 조회
+@todo_router.get("/todo/{todo_id}")
+def get_todo( todo_id: Annotated[int, Path(title="todo 조회시 식별자 id")] ) -> dict:
+    # todo_id 와 같은 id를 가진 todo return 
+    
+    for todo in todo_list:
+        if todo.id == todo_id:          #model 객체 타입인 경우
+        #if todo["id"] == todo_id:      #dict 타입인 경우
+            return {"todo":todo}
+    
+    return {"message":"일치하는 todo 가 없습니다"}
+    
 
 @todo_router.post("/todo")
-def add_todos(todo: Todo) -> dict:  # Todo 객체 기준 검증   id(int) item(str)   
+#def add_todo(todo: dict) -> dict:
+def add_todo(todo: Todo) -> dict:   # Todo 객체 기준 검증  id(int) item(str)    <- 요청 HTTP body json포맷
     todo_list.append(todo)
-    return {"todos": todo_list}
+    return {"message":"todo 저장 성공"}
+
+# 요청 바디 (HTTP 요청 request header/body)
+# 매개변수 선언 pydantic 모델 타입(BaseModel) -> 요청 바디(JSON) 텍스트를 읽어서 자동 변환
+# 기본 타입(int, str) -> 경로변수 {이름} -> 경로에 없으면? -> 쿼리 매개변수  ?키=값
+# 기본 타입 str -> request body 받는 경우 Annotated[str, Body()]
+
+
+
+#수정 (update)
+# PUT /todo/1    body {"item":"바꿀아이템"}
+@todo_router.put("/todo/{todo_id}")
+def update_todo(
+    todo_data:TodoItem, todo_id:int ) -> dict:
+    
+    for todo in todo_list:
+        if todo.id == todo_id:
+            todo.item = todo_data.item
+            return {"message":"todo update 성공"}
+        
+    return {"message": "업데이트실패. 존재하지 않는 ID 입니다."}
+
+# 삭제 (delete)
+# DELETE /todo/1     id 1번을 찾아서 삭제       body 없음
+@todo_router.delete("/todo/{todo_id}")
+def delete_todo(todo_id:int)-> dict:
+    
+    # for index in range(len(todo_list)): # 3 -> 0 1 2 
+    #     if todo_list[index].id == todo_id:
+    #         todo_list.pop(index) #해당 index 위치의 값을 삭제 
+    #         return {"message":"삭제되었습니다."}
+    
+    for todo in todo_list:
+        if todo.id == todo_id:
+            todo_list.remove(todo)
+            return {"message":"삭제되었습니다."}
+    
+    return {"message":"삭제 실패. 존재하지 않는 id입니다."}
+
+
+# 전체삭제
+# DELETE /todo
+@todo_router.delete("/todo")
+def detele_all()->dict:
+    todo_list.clear()
+    return {"message":"전체 삭제되었습니다."}
+
+
+'''
+# todo CRUD
+
+POST    /todo               생성(create) 바디 Todo 모델객체
+GET     /todo               전체조회(read)
+GET     /todo/{todo_id}     단건조회(read) (id에 일치하는 todo)
+PUT     /todo/{todo_id}     수정(update) 바디 TodoItem (변경할 item 값)
+DELETE  /todo/{todo_id}     삭제(delete) (id에 일치하는 todo)
+DELETE  /todo               전체삭제(delete)
+
+'''
