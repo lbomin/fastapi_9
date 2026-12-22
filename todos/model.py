@@ -10,9 +10,8 @@ class Todo(BaseModel):
     #속성 설정
     model_config = {
         "json_schema_extra":{
-            "example":[
+            "example":
                 {"id":3, "item":"BE테스트"}
-            ]
         }
     }
     
@@ -22,12 +21,11 @@ class TodoItem(BaseModel):
     item : str
     
     model_config = {
-            "json_schema_extra":{
-                "example":[
-                    {"item":"요청시 item 이름 작성"}
-                ]
-            }
+        "json_schema_extra":{
+            "example":
+                {"id":3, "item":"BE테스트"}
         }
+    }
     
 
 class Item(BaseModel):
@@ -44,12 +42,11 @@ class TodoItems(BaseModel):
     todos: list[TodoItem]       # TodoItem 의 리스트 id 제외하고 item 만 전달
 
     model_config = {
-        "json_schema_extra":{
-            "example":[
-                {"todos": [{"item":"요청시 item 이름 작성"}, {"item":"예시 할 일"}]}
-            ]
+            "json_schema_extra":{
+                "example":
+                    {"id":3, "item":"BE테스트"}
+            }
         }
-    }
 
 class TodoSingleItem(BaseModel):
     todo: Todo # TodoItem
