@@ -8,6 +8,7 @@
 
 from fastapi import FastAPI
 from todo import todo_router    # todos 폴더 기준 실행 -> 동일경로에 todo.py
+from fastapi.staticfiles import StaticFiles # 정적 파일 등록
 
 # api.py : FastAPI 앱 생성 + 경로별 라우터를 등록하는 시작파일
 # todo.py : todo 관련 라우트 파일
@@ -20,6 +21,12 @@ app.include_router(todo_router) # todo 라우터를 등록
 
 app.include_router(todo_router, prefix="/api", tags=["todo"])
 # 127.0.0.1:8000/api/todo
+
+# Fastapi app 에 static (정적) 파일 연결 신청
+# xxxxx:8000/api/todo
+# view 템플릿상에서 접근    url_for("static", path="파일명")
+#                                  name 값
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.get("/")
 def welcome() -> dict:
