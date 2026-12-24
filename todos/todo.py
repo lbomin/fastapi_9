@@ -67,7 +67,7 @@ def get_todo( request:Request, todo_id: Annotated[int, Path(title="todo 조회�
         #if todo["id"] == todo_id:      #dict 타입인 경우
             #return {"todo": todo}
             #return todo  #Todo 모양 그대로 return
-            return templates.TemplateResponse(request, "todo.html", {"todos": todo_list})
+            return templates.TemplateResponse(request, "todo.html", {"todo": todo})
     
     # 1) raise HTTPException... -> FastAPI HTTP 응답
     # 2) return JSONResponse(직접 만들어서) -> FastAPI 응답으로 전송 해줌
