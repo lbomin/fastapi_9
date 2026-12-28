@@ -1,3 +1,7 @@
 # 1장 : FastAPI 기본 (uvicorn, jinja2, python-multipart, httpx 포함)
 fastapi[standard]==0.162.7
 
+# db 연동 관련 패키지
+sqlmodel==0.0.50
+psycopg[binary]==3.3.9
+pydantic-settings==2.16.3
