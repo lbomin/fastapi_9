@@ -3,10 +3,12 @@ from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 
 from routes.users import user_router
+from routes.events import event_router
 
 app = FastAPI()
 app.include_router(user_router, prefix="/user", tags=["User"])
 # app.include_router() 만든데서 넣었으면 여기선 단순 호출만
+app.include_router(event_router, prefix="/event", tags=["Event"])
 
 # 하위 라우트 등록 (routes 폴더 ...)
 
