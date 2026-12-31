@@ -1,4 +1,3 @@
-
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
@@ -12,11 +11,11 @@ from database.connection import settings
 
 app = FastAPI()
 
-# 세션 사용 설정 : reqwest.session 사용 가능
-# secret_key 서명용 비밀키 (.env SESSION_SECRET_KEY)
-# max_age   쿠키의 수명 (1일 1주 2주...)
-app.add_middleware(SessionMiddleware, secret_key=settings, max_age=60*60*2)
 
+# 세션 사용 설정 : request.session 사용 가능
+# secret_key 서명용 비밀키 (.env SESSION_SECRET_KEY )
+# max_age  쿠키의 수명 (1일 1주 2주...)
+app.add_middleware(SessionMiddleware, secret_key=settings.SESSION_SECRET_KEY, max_age=60*60*2 )
 
 
 app.include_router(user_router, prefix="/user", tags=["User"])
